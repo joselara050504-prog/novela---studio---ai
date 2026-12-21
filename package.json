@@ -1,0 +1,13 @@
+{
+  "name": "novela-studio-ai",
+  "version": "1.0.0",
+  "description": "Plataforma de producción audiovisual con NOVELA BOT",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "cors": "^2.8.5"
+  }
+}
