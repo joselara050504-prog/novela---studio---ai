@@ -1,0 +1,2166 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#111522">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>NOVELA STUDIO AI</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238b7cff'/%3E%3Cstop offset='100%25' stop-color='%2335c8b0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='128' y='168' width='256' height='196' rx='28' fill='%23111522'/%3E%3Cpath d='M128 196h256v-28c0-15-13-28-28-28H156c-15 0-28 13-28 28v28z' fill='%23252f42'/%3E%3Cpath d='M168 140l36 56h42l-36-56h-42zm88 0l36 56h42l-36-56h-42z' fill='%23f5f7fb'/%3E%3Cpolygon points='224,234 224,322 304,278' fill='%2342d6a0'/%3E%3C/svg%3E">
+  <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22NOVELA%20STUDIO%20AI%22%2C%22short_name%22%3A%22Novela%20Studio%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0e15%22%2C%22theme_color%22%3A%22%23111522%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%2520viewBox%3D'0%25200%2520512%2520512'%253E%253Crect%2520width%3D'512'%2520height%3D'512'%2520rx%3D'112'%2520fill%3D'%25238b7cff'%2F%253E%253Cpolygon%2520points%3D'200%2C160%2520200%2C352%2520352%2C256'%2520fill%3D'%2523ffffff'%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-1: #111522;
+      --bg-2: #0b0e15;
+      --panel: #191f2b;
+      --panel-2: #111722;
+      --line: #2b3445;
+      --text: #f5f7fb;
+      --muted: #aab4c5;
+      --accent: #8b7cff;
+      --accent-2: #35c8b0;
+      --green: #42d6a0;
+      --warn: #f5b963;
+      --danger: #ff6b7d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--bg-1), var(--bg-2));
+      color: var(--text);
+      font: 15px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 18px 14px 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid;
+      place-items: center;
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .tag {
+      font-size: 11px;
+      color: #c8c0ff;
+      letter-spacing: 1.5px;
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: 21px;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 17px;
+      margin: 0;
+    }
+
+    h3 {
+      font-size: 15px;
+      margin: 0;
+    }
+
+    small,
+    .muted {
+      color: var(--muted);
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      margin-top: 10px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 12px;
+      min-height: 44px;
+      padding: 10px 14px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #252f42;
+      color: #e6ebf5;
+    }
+
+    button.success {
+      background: #1c4a3d;
+      color: #7df3c6;
+      border: 1px solid rgba(66, 214, 160, 0.35);
+    }
+
+    button.danger {
+      background: #3a2029;
+      color: #ff9ba7;
+    }
+
+    button.small {
+      min-height: 36px;
+      padding: 7px 11px;
+      font-size: 13px;
+      border-radius: 10px;
+    }
+
+    button.wide {
+      width: 100%;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: #101622;
+      color: var(--text);
+      border: 1px solid #354055;
+      border-radius: 11px;
+      padding: 11px 12px;
+      font: inherit;
+      margin: 5px 0 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #232a3b;
+      color: var(--muted);
+    }
+
+    .badge.ok {
+      background: rgba(66, 214, 160, 0.16);
+      color: var(--green);
+    }
+
+    .badge.warn {
+      background: rgba(245, 185, 99, 0.16);
+      color: var(--warn);
+    }
+
+    .badge.err {
+      background: rgba(255, 107, 125, 0.16);
+      color: var(--danger);
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .status.warn {
+      color: var(--warn);
+    }
+
+    .status.err {
+      color: var(--danger);
+    }
+
+    .notice {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 8px 0 0;
+    }
+
+    .tile {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 13px;
+      text-align: left;
+      color: var(--text);
+      font-weight: 400;
+      min-height: auto;
+    }
+
+    .tile.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(139, 124, 255, 0.4);
+    }
+
+    .tile p {
+      margin: 4px 0 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    .list-row:last-child {
+      border-bottom: 0;
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .pill-tab {
+      background: #232b3b;
+      color: var(--muted);
+      white-space: nowrap;
+      min-height: 38px;
+      padding: 8px 13px;
+      font-size: 13px;
+    }
+
+    .pill-tab.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: rgba(15, 19, 30, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      gap: 4px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 10px;
+      padding: 6px 2px;
+      min-height: 48px;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+    }
+
+    .nav-btn span.ico {
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .nav-btn.active {
+      background: rgba(139, 124, 255, 0.18);
+      color: #e4e0ff;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 7, 12, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px;
+      margin-top: 8px;
+    }
+
+    .step-item.done {
+      border-color: rgba(66, 214, 160, 0.45);
+    }
+
+    .num {
+      background: #34304f;
+      color: #d7d0ff;
+      border-radius: 9px;
+      padding: 5px 9px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header class="brand">
+      <div class="brand-left">
+        <div class="logo">🎬</div>
+        <div>
+          <div class="tag">ESTUDIO DE PRODUCCIÓN IA</div>
+          <h1>NOVELA STUDIO AI</h1>
+          <small id="headerSub">PWA móvil · Almacenamiento local IndexedDB</small>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="btnOpenNewNovel" type="button">＋ Nueva novela</button>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="row">
+        <div>
+          <span id="dbStatus" class="status warn">● Iniciando IndexedDB...</span>
+          <div id="activeProjectBanner" class="notice">Ninguna novela activa seleccionada.</div>
+        </div>
+        <div class="actions">
+          <span id="saveIndicator" class="badge">Sin cambios</span>
+          <button id="btnInstallPwa" class="secondary small hidden" type="button">📲 Instalar App</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 1: PANEL PRINCIPAL DE NOVELAS -->
+    <section id="view-dashboard" class="view-section">
+      <section class="panel">
+        <div class="row">
+          <h2>Panel principal</h2>
+          <span class="badge ok">IndexedDB activo</span>
+        </div>
+        <div class="grid-3" style="margin-top: 12px;">
+          <div class="card" style="margin-top:0;">
+            <small>Novelas guardadas</small>
+            <div style="font-size:22px;font-weight:800;" id="statProjects">0</div>
+          </div>
+          <div class="card" style="margin-top:0;">
+            <small>Personajes en biblioteca</small>
+            <div style="font-size:22px;font-weight:800;" id="statCharacters">0</div>
+          </div>
+          <div class="card" style="margin-top:0;">
+            <small>Cuentas Muse registradas</small>
+            <div style="font-size:22px;font-weight:800;" id="statMuse">0</div>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 12px;">
+          <button type="button" class="tile" data-nav="master">
+            🧠 <b>NOVELA MASTER</b>
+            <p>10 ideas, guion completo, capítulos, escenas y diálogos</p>
+            <span class="badge ok">Editor + Preparado Gemini</span>
+          </button>
+          <button type="button" class="tile" data-nav="characters">
+            👥 <b>BIBLIOTECA DE PERSONAJES</b>
+            <p>Fichas permanentes reutilizables entre novelas</p>
+            <span class="badge ok">Persistente</span>
+          </button>
+          <button type="button" class="tile" data-nav="muse">
+            🤖 <b>MUSE CENTER</b>
+            <p>Administrador de cuentas y enlace autorizado</p>
+            <span class="badge warn">Preparado · Sin conectar</span>
+          </button>
+          <button type="button" class="tile" data-nav="flow">
+            🖼️ <b>FLOW STUDIO</b>
+            <p>Prompts por escena para Google Flow y Veo</p>
+            <span class="badge warn">Preparado · Sin conectar</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="row">
+          <h2>Tus novelas</h2>
+          <div class="actions">
+            <button id="btnExportBackup" class="secondary small" type="button">⬇ Respaldo .json</button>
+            <button id="btnImportBackup" class="secondary small" type="button">⬆ Restaurar</button>
+            <input id="fileRestoreBackup" type="file" accept="application/json,.json" class="hidden">
+          </div>
+        </div>
+        <input id="searchProjectsInput" type="search" placeholder="Buscar novela por título o género...">
+        <div id="projectsListContainer">
+          <p class="notice">Cargando proyectos de IndexedDB...</p>
+        </div>
+      </section>
+    </section>
+
+    <!-- VISTA 2: NOVELA MASTER (IDEAS, GUION, CAPÍTULOS, ESCENAS, ETAPAS) -->
+    <section id="view-master" class="view-section hidden">
+      <section id="masterNoProject" class="panel">
+        <h2>NOVELA MASTER</h2>
+        <p class="notice">Crea una novela con el botón <b>＋ Nueva novela</b> o reanuda una existente desde el Panel principal.</p>
+      </section>
+
+      <div id="masterWorkspace" class="hidden">
+        <section class="panel">
+          <div class="row">
+            <h2 id="wsHeading">Novela activa</h2>
+            <div class="actions">
+              <button id="btnSaveManual" class="small" type="button">💾 Guardar</button>
+              <button id="btnExportTxt" class="secondary small" type="button">📥 Guion .txt</button>
+            </div>
+          </div>
+
+          <div class="pill-tabs" style="margin-top: 12px;">
+            <button type="button" class="pill-tab active" data-mtab="ideas">1. 10 Ideas (Gemini)</button>
+            <button type="button" class="pill-tab" data-mtab="script">2. Guion completo</button>
+            <button type="button" class="pill-tab" data-mtab="chapters">3. Capítulos y escenas</button>
+            <button type="button" class="pill-tab" data-mtab="stages">4. Etapas y aprobación</button>
+          </div>
+
+          <!-- SUBTAB: 10 IDEAS -->
+          <div id="mtab-ideas" class="mtab-pane">
+            <div class="card" style="margin-top:0;">
+              <div class="row">
+                <b>Generador de 10 ideas con Gemini</b>
+                <span id="geminiBadgeIdeas" class="badge warn">Backend no conectado</span>
+              </div>
+              <p class="notice">
+                Envía el género y tu premisa al backend seguro configurado (<code>POST /api/gemini/ideas</code>). Si aún no tienes backend conectado, puedes crear y seleccionar tus ideas manualmente abajo.
+              </p>
+              <div class="actions" style="margin-top: 10px;">
+                <button id="btnGenerateIdeas" type="button">✨ Generar 10 ideas con Gemini</button>
+                <button id="btnAddManualIdea" class="secondary" type="button">＋ Añadir idea manual</button>
+              </div>
+              <p id="ideasStatusMsg" class="notice"></p>
+            </div>
+            <div id="ideasListContainer"></div>
+          </div>
+
+          <!-- SUBTAB: GUION COMPLETO -->
+          <div id="mtab-script" class="mtab-pane hidden">
+            <div class="card" style="margin-top:0;">
+              <div class="row">
+                <b>Guion completo de la historia seleccionada</b>
+                <span id="geminiBadgeScript" class="badge warn">Backend no conectado</span>
+              </div>
+              <p class="notice">
+                Genera el guion maestro a partir de la idea seleccionada y los personajes vinculados (<code>POST /api/gemini/script</code>), o redáctalo y ajústalo manualmente.
+              </p>
+              <div class="actions" style="margin-top: 10px;">
+                <button id="btnGenerateScript" type="button">🎬 Generar guion con Gemini</button>
+              </div>
+              <p id="scriptStatusMsg" class="notice"></p>
+            </div>
+
+            <div class="card">
+              <label for="wsTitle">Título de la novela</label>
+              <input id="wsTitle" type="text">
+
+              <label for="wsGenre">Género / Estilo</label>
+              <select id="wsGenre">
+                <option>Drama familiar dominicano</option>
+                <option>Novela ranchera mexicana</option>
+                <option>Traición y venganza</option>
+                <option>Historia de superación</option>
+                <option>Romance y conflicto</option>
+              </select>
+
+              <label for="wsPremise">Idea seleccionada / Premisa</label>
+              <textarea id="wsPremise" rows="2"></textarea>
+
+              <label for="wsLogline">Logline (resumen en 1–2 frases)</label>
+              <textarea id="wsLogline" rows="2"></textarea>
+
+              <label for="wsSynopsis">Sinopsis y arco argumental completo</label>
+              <textarea id="wsSynopsis" rows="5"></textarea>
+
+              <label for="wsScriptNotes">Notas del guionista</label>
+              <textarea id="wsScriptNotes" rows="3"></textarea>
+            </div>
+
+            <div class="card">
+              <div class="row">
+                <h3>Personajes vinculados a esta novela</h3>
+                <button id="btnGoCharactersFromScript" class="secondary small" type="button">Gestionar biblioteca</button>
+              </div>
+              <div id="linkedCharactersBox" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <!-- SUBTAB: CAPÍTULOS, ESCENAS Y DIÁLOGOS -->
+          <div id="mtab-chapters" class="mtab-pane hidden">
+            <div class="row">
+              <h3>Estructura de capítulos y escenas</h3>
+              <button id="btnAddChapter" type="button" class="small">＋ Añadir capítulo</button>
+            </div>
+            <div id="chaptersListContainer"></div>
+          </div>
+
+          <!-- SUBTAB: ETAPAS Y APROBACIÓN -->
+          <div id="mtab-stages" class="mtab-pane hidden">
+            <h3>Sistema de producción por etapas</h3>
+            <p class="notice">Aprueba cada etapa manualmente cuando hayas revisado su contenido. El estado se conserva en IndexedDB.</p>
+            <div id="stagesListContainer"></div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- VISTA 3: BIBLIOTECA PERMANENTE DE PERSONAJES -->
+    <section id="view-characters" class="view-section hidden">
+      <section class="panel">
+        <div class="row">
+          <h2>Biblioteca permanente de personajes</h2>
+          <span class="badge ok">Compartida entre novelas</span>
+        </div>
+        <p class="notice">Los personajes creados aquí quedan guardados de forma permanente en IndexedDB y pueden vincularse a cualquier novela.</p>
+
+        <div class="card">
+          <h3 id="charFormTitle">Nuevo personaje</h3>
+          <input id="charEditId" type="hidden">
+          <div class="grid-2">
+            <div>
+              <label for="charName">Nombre completo</label>
+              <input id="charName" type="text" placeholder="Ej.: Doña Mercedes">
+            </div>
+            <div>
+              <label for="charRole">Rol dramático</label>
+              <select id="charRole">
+                <option>Protagonista</option>
+                <option>Antagonista</option>
+                <option>Secundario clave</option>
+                <option>Mentor / Aliado</option>
+              </select>
+            </div>
+          </div>
+          <label for="charVisual">Rasgos físicos y vestuario (base para Flow)</label>
+          <textarea id="charVisual" rows="2" placeholder="Ej.: Mujer de 58 años, cabello recogido canoso, vestido sencillo azul, expresión serena..."></textarea>
+          <label for="charPersonality">Personalidad, conflicto y tono de voz</label>
+          <textarea id="charPersonality" rows="2" placeholder="Ej.: Humilde pero firme, habla con calma y dignidad..."></textarea>
+          <div class="actions">
+            <button id="btnSaveCharacter" type="button">💾 Guardar personaje</button>
+            <button id="btnCancelCharEdit" class="secondary hidden" type="button">Cancelar edición</button>
+          </div>
+        </div>
+
+        <div id="charactersLibraryList" style="margin-top: 12px;"></div>
+      </section>
+    </section>
+
+    <!-- VISTA 4: MUSE CENTER (PREPARADO PARA INTEGRACIÓN REAL) -->
+    <section id="view-muse" class="view-section hidden">
+      <section class="panel">
+        <div class="row">
+          <h2>MUSE CENTER · Cuentas e integración autorizada</h2>
+          <span class="badge warn">Preparado · Sin conexión activa</span>
+        </div>
+        <p class="notice">
+          Administrador multi-cuenta preparado para integración OAuth/API autorizada a través de tu backend seguro. Por seguridad, nunca solicita ni guarda contraseñas en el navegador.
+        </p>
+
+        <div class="card">
+          <h3>Registrar perfil de cuenta Muse (metadatos sin contraseña)</h3>
+          <div class="grid-2">
+            <div>
+              <label for="museLabel">Nombre identificativo de la cuenta</label>
+              <input id="museLabel" type="text" placeholder="Ej.: Cuenta Muse Principal 01">
+            </div>
+            <div>
+              <label for="museWorkspaceId">ID de espacio / canal (opcional)</label>
+              <input id="museWorkspaceId" type="text" placeholder="Ej.: ws_estudio_novelas">
+            </div>
+          </div>
+          <label for="museAuthPath">Endpoint backend de autorización OAuth / estado</label>
+          <input id="museAuthPath" type="text" value="/api/muse/accounts" placeholder="/api/muse/accounts">
+          <div class="actions">
+            <button id="btnAddMuseAccount" type="button">＋ Registrar cuenta Muse</button>
+            <button id="btnCheckMuseBackend" class="secondary" type="button">Verificar ruta Muse en backend</button>
+          </div>
+          <p id="museStatusMsg" class="notice"></p>
+        </div>
+
+        <div id="museAccountsList"></div>
+      </section>
+    </section>
+
+    <!-- VISTA 5: FLOW STUDIO + CONEXIÓN BACKEND SEGURO -->
+    <section id="view-flow" class="view-section hidden">
+      <section class="panel">
+        <div class="row">
+          <h2>FLOW STUDIO · Google Flow y Veo</h2>
+          <span class="badge warn">Preparado · Sin renders simulados</span>
+        </div>
+        <p class="notice">
+          Construye prompts reales por escena usando los personajes vinculados y las escenas de tu novela activa. El envío automático requiere un backend conectado con permisos habilitados para Google Flow / Veo.
+        </p>
+
+        <div class="card">
+          <h3>Configuración de integración segura (Backend único)</h3>
+          <label for="backendUrlInput">URL HTTPS del servidor backend (Gemini / Muse / Flow)</label>
+          <input id="backendUrlInput" type="url" placeholder="https://tu-backend-novela-studio.onrender.com">
+          <label for="flowEndpointInput">Ruta backend para envío de escenas a Flow/Veo</label>
+          <input id="flowEndpointInput" type="text" value="/api/flow/scenes">
+          <div class="actions">
+            <button id="btnTestBackend" type="button">🔗 Probar conexión con backend</button>
+            <button id="btnDisconnectBackend" class="secondary" type="button">Desconectar</button>
+          </div>
+          <p id="backendConnMsg" class="notice">Sin backend conectado. Las claves API deben vivir únicamente en el servidor.</p>
+        </div>
+
+        <div class="card">
+          <div class="row">
+            <h3>Cola real de escenas para Google Flow / Veo (9:16)</h3>
+            <button id="btnRefreshFlowQueue" class="secondary small" type="button">↻ Actualizar desde guion</button>
+          </div>
+          <div id="flowQueueContainer"></div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- NAVEGACIÓN INFERIOR ADAPTADA A ANDROID -->
+  <nav class="bottom-nav" aria-label="Navegación principal">
+    <button type="button" class="nav-btn active" data-nav="dashboard">
+      <span class="ico">🏠</span><span>Novelas</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="master">
+      <span class="ico">🧠</span><span>Guion</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="characters">
+      <span class="ico">👥</span><span>Elenco</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="muse">
+      <span class="ico">🤖</span><span>Muse</span>
+    </button>
+    <button type="button" class="nav-btn" data-nav="flow">
+      <span class="ico">🖼️</span><span>Flow</span>
+    </button>
+  </nav>
+
+  <!-- MODAL NUEVA NOVELA -->
+  <div id="modalNewNovel" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="row">
+        <h2 id="modalTitle">Nueva novela</h2>
+        <button id="btnCloseNewModal" class="secondary small" type="button">✕</button>
+      </div>
+      <label for="newTitle">Título del proyecto (opcional)</label>
+      <input id="newTitle" type="text" placeholder="Ej.: La promesa olvidada">
+
+      <label for="newGenre">Tipo de historia</label>
+      <select id="newGenre">
+        <option>Drama familiar dominicano</option>
+        <option>Novela ranchera mexicana</option>
+        <option>Traición y venganza</option>
+        <option>Historia de superación</option>
+        <option>Romance y conflicto</option>
+      </select>
+
+      <label for="newIdea">Tema o premisa inicial</label>
+      <textarea id="newIdea" rows="3" placeholder="Ej.: Una hija desprecia a su madre sin saber que salvó la herencia familiar..."></textarea>
+
+      <label for="newChapters">Capítulos iniciales</label>
+      <select id="newChapters">
+        <option value="3">3 capítulos</option>
+        <option value="5" selected>5 capítulos</option>
+        <option value="8">8 capítulos</option>
+        <option value="10">10 capítulos</option>
+      </select>
+
+      <div class="actions" style="margin-top: 10px;">
+        <button id="btnConfirmCreateNovel" class="wide" type="button">✨ Crear proyecto en IndexedDB</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const DB_NAME = 'NovelaStudioAI_DB';
+      const DB_VERSION = 1;
+      const STORES = {
+        projects: 'projects',
+        characters: 'characters',
+        muse: 'museAccounts',
+        settings: 'settings'
+      };
+
+      const STAGE_LABELS = {
+        1: 'Elegir idea y definir premisa',
+        2: 'Aprobar personajes y guion completo',
+        3: 'Preparar y crear imágenes en Flow',
+        4: 'Generar clips de vídeo (Veo / Flow)',
+        5: 'Montar y exportar vídeo 9:16'
+      };
+
+      const state = {
+        db: null,
+        projects: [],
+        characters: [],
+        museAccounts: [],
+        activeProjectId: null,
+        activeView: 'dashboard',
+        activeMasterTab: 'ideas',
+        backendUrl: '',
+        backendConnected: false,
+        geminiReadyOnBackend: false,
+        flowPath: '/api/flow/scenes',
+        saveTimer: null,
+        deferredInstallPrompt: null
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      function uid(prefix = 'id') {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return `${prefix}_${window.crypto.randomUUID()}`;
+        }
+        return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2, 9)}`;
+      }
+
+      function esc(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '—';
+        try {
+          return new Date(iso).toLocaleString('es-DO', { dateStyle: 'short', timeStyle: 'short' });
+        } catch {
+          return iso;
+        }
+      }
+
+      function getActiveProject() {
+        return state.projects.find((p) => p.id === state.activeProjectId) || null;
+      }
+
+      /* =========================
+         1. INDEXEDDB REAL
+      ========================= */
+      function openDatabase() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(DB_NAME, DB_VERSION);
+          req.onupgradeneeded = (event) => {
+            const db = event.target.result;
+            if (!db.objectStoreNames.contains(STORES.projects)) {
+              const s = db.createObjectStore(STORES.projects, { keyPath: 'id' });
+              s.createIndex('updatedAt', 'updatedAt', { unique: false });
+            }
+            if (!db.objectStoreNames.contains(STORES.characters)) {
+              db.createObjectStore(STORES.characters, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(STORES.muse)) {
+              db.createObjectStore(STORES.muse, { keyPath: 'id' });
+            }
+            if (!db.objectStoreNames.contains(STORES.settings)) {
+              db.createObjectStore(STORES.settings, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error || new Error('No se pudo abrir IndexedDB.'));
+        });
+      }
+
+      function idbGetAll(storeName) {
+        return new Promise((resolve, reject) => {
+          const tx = state.db.transaction(storeName, 'readonly');
+          const req = tx.objectStore(storeName).getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function idbPut(storeName, value) {
+        return new Promise((resolve, reject) => {
+          const tx = state.db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).put(value);
+          tx.oncomplete = () => resolve(value);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function idbDelete(storeName, key) {
+        return new Promise((resolve, reject) => {
+          const tx = state.db.transaction(storeName, 'readwrite');
+          tx.objectStore(storeName).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      }
+
+      function idbGetSetting(key, fallback = null) {
+        return new Promise((resolve, reject) => {
+          const tx = state.db.transaction(STORES.settings, 'readonly');
+          const req = tx.objectStore(STORES.settings).get(key);
+          req.onsuccess = () => resolve(req.result ? req.result.value : fallback);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function idbSetSetting(key, value) {
+        return idbPut(STORES.settings, { key, value });
+      }
+
+      /* =========================
+         2. MODELO DE PROYECTO
+      ========================= */
+      function buildDefaultStages() {
+        const stages = {};
+        Object.entries(STAGE_LABELS).forEach(([num, label]) => {
+          stages[num] = { label, approved: false, approvedAt: null };
+        });
+        return stages;
+      }
+
+      function createProjectObject({ title, genre, idea, chapterCount }) {
+        const now = new Date().toISOString();
+        const count = Math.min(Math.max(Number(chapterCount) || 5, 1), 20);
+        const chapters = Array.from({ length: count }, (_, idx) => ({
+          id: uid('chap'),
+          number: idx + 1,
+          title: `Capítulo ${idx + 1}`,
+          summary: '',
+          approved: false,
+          scenes: [
+            {
+              id: uid('scn'),
+              title: 'Escena 1',
+              location: '',
+              action: '',
+              visualPrompt: '',
+              dialogues: []
+            }
+          ]
+        }));
+
+        const initialIdeaText = String(idea || '').trim();
+        const ideas = initialIdeaText
+          ? [{
+              id: uid('idea'),
+              title: String(title || '').trim() || initialIdeaText.slice(0, 60),
+              logline: initialIdeaText,
+              conflict: '',
+              selected: true
+            }]
+          : [];
+
+        return {
+          id: uid('nov'),
+          title: String(title || '').trim() || (initialIdeaText ? initialIdeaText.slice(0, 48) : 'Novela sin título'),
+          genre: String(genre || 'Drama familiar dominicano'),
+          premise: initialIdeaText,
+          logline: '',
+          synopsis: '',
+          scriptNotes: '',
+          ideas,
+          selectedIdeaId: ideas[0]?.id || null,
+          characterIds: [],
+          chapters,
+          stages: buildDefaultStages(),
+          createdAt: now,
+          updatedAt: now
+        };
+      }
+
+      function setSaveBadge(text, cls = 'badge ok') {
+        const el = $('saveIndicator');
+        el.className = cls;
+        el.textContent = text;
+      }
+
+      async function saveProjectNow(project) {
+        if (!project) return;
+        project.updatedAt = new Date().toISOString();
+        setSaveBadge('Guardando...', 'badge warn');
+        await idbPut(STORES.projects, project);
+        const idx = state.projects.findIndex((p) => p.id === project.id);
+        if (idx >= 0) state.projects[idx] = project;
+        else state.projects.unshift(project);
+        state.projects.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        setSaveBadge(`Guardado ${formatDate(project.updatedAt)}`, 'badge ok');
+        updateHeaderBanner();
+        renderDashboardProjects();
+      }
+
+      function scheduleProjectSave(project) {
+        if (!project) return;
+        setSaveBadge('Cambios pendientes...', 'badge warn');
+        if (state.saveTimer) clearTimeout(state.saveTimer);
+        state.saveTimer = setTimeout(() => {
+          saveProjectNow(project).catch((err) => setSaveBadge(`Error: ${err.message}`, 'badge err'));
+        }, 600);
+      }
+
+      /* =========================
+         3. NAVEGACIÓN Y VISTAS
+      ========================= */
+      function switchView(viewName) {
+        state.activeView = viewName;
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `view-${viewName}`);
+        });
+        document.querySelectorAll('[data-nav]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.nav === viewName);
+        });
+        if (viewName === 'master') renderMasterView();
+        if (viewName === 'characters') renderCharactersLibrary();
+        if (viewName === 'muse') renderMuseAccounts();
+        if (viewName === 'flow') renderFlowQueue();
+      }
+
+      function switchMasterTab(tabName) {
+        state.activeMasterTab = tabName;
+        document.querySelectorAll('.pill-tab').forEach((b) => {
+          b.classList.toggle('active', b.dataset.mtab === tabName);
+        });
+        document.querySelectorAll('.mtab-pane').forEach((pane) => {
+          pane.classList.toggle('hidden', pane.id !== `mtab-${tabName}`);
+        });
+        if (tabName === 'script') renderLinkedCharacters();
+        if (tabName === 'chapters') renderChapters();
+        if (tabName === 'stages') renderStages();
+      }
+
+      function updateHeaderBanner() {
+        const proj = getActiveProject();
+        $('statProjects').textContent = String(state.projects.length);
+        $('statCharacters').textContent = String(state.characters.length);
+        $('statMuse').textContent = String(state.museAccounts.length);
+
+        if (proj) {
+          const doneStages = Object.values(proj.stages || {}).filter((s) => s.approved).length;
+          $('activeProjectBanner').textContent =
+            `Proyecto activo: "${proj.title}" · ${proj.chapters.length} cap. · Etapas aprobadas: ${doneStages}/5`;
+        } else {
+          $('activeProjectBanner').textContent = 'Ninguna novela activa. Pulsa "＋ Nueva novela" o reanuda una guardada.';
+        }
+      }
+
+      /* =========================
+         4. PANEL PRINCIPAL DE NOVELAS
+      ========================= */
+      function renderDashboardProjects() {
+        const box = $('projectsListContainer');
+        const q = ($('searchProjectsInput').value || '').trim().toLowerCase();
+        const filtered = state.projects.filter((p) => {
+          if (!q) return true;
+          return (
+            String(p.title).toLowerCase().includes(q) ||
+            String(p.genre).toLowerCase().includes(q)
+          );
+        });
+
+        box.innerHTML = '';
+        if (!filtered.length) {
+          const p = document.createElement('p');
+          p.className = 'notice';
+          p.textContent = state.projects.length
+            ? 'No hay novelas que coincidan con tu búsqueda.'
+            : 'Aún no hay novelas guardadas en IndexedDB. Pulsa "＋ Nueva novela" para comenzar.';
+          box.appendChild(p);
+          return;
+        }
+
+        filtered.forEach((proj) => {
+          const row = document.createElement('div');
+          row.className = 'list-row';
+
+          const info = document.createElement('div');
+          const approvedCount = Object.values(proj.stages || {}).filter((s) => s.approved).length;
+          info.innerHTML = `
+            <b>${esc(proj.title)}</b>
+            <div class="notice" style="margin-top:2px;">
+              ${esc(proj.genre)} · ${proj.chapters.length} cap. · ${proj.ideas.length} ideas · Etapas: ${approvedCount}/5<br>
+              Actualizado: ${esc(formatDate(proj.updatedAt))}
+            </div>
+          `;
+
+          const actions = document.createElement('div');
+          actions.className = 'actions';
+
+          const btnOpen = document.createElement('button');
+          btnOpen.type = 'button';
+          btnOpen.className = 'small';
+          btnOpen.textContent = state.activeProjectId === proj.id ? '✓ Trabajar' : '▶ Reanudar';
+          btnOpen.onclick = async () => {
+            state.activeProjectId = proj.id;
+            await idbSetSetting('activeProjectId', proj.id);
+            updateHeaderBanner();
+            renderDashboardProjects();
+            switchView('master');
+          };
+
+          const btnDel = document.createElement('button');
+          btnDel.type = 'button';
+          btnDel.className = 'danger small';
+          btnDel.textContent = '🗑';
+          btnDel.title = 'Eliminar novela';
+          btnDel.onclick = async () => {
+            if (!confirm(`¿Eliminar "${proj.title}" de IndexedDB?`)) return;
+            await idbDelete(STORES.projects, proj.id);
+            state.projects = state.projects.filter((p) => p.id !== proj.id);
+            if (state.activeProjectId === proj.id) {
+              state.activeProjectId = state.projects[0]?.id || null;
+              await idbSetSetting('activeProjectId', state.activeProjectId);
+            }
+            updateHeaderBanner();
+            renderDashboardProjects();
+          };
+
+          actions.append(btnOpen, btnDel);
+          row.append(info, actions);
+          box.appendChild(row);
+        });
+      }
+
+      /* =========================
+         5. NOVELA MASTER
+      ========================= */
+      function renderMasterView() {
+        const proj = getActiveProject();
+        $('masterNoProject').classList.toggle('hidden', Boolean(proj));
+        $('masterWorkspace').classList.toggle('hidden', !proj);
+        if (!proj) return;
+
+        $('wsHeading').textContent = proj.title;
+        $('wsTitle').value = proj.title || '';
+        $('wsGenre').value = proj.genre || 'Drama familiar dominicano';
+        $('wsPremise').value = proj.premise || '';
+        $('wsLogline').value = proj.logline || '';
+        $('wsSynopsis').value = proj.synopsis || '';
+        $('wsScriptNotes').value = proj.scriptNotes || '';
+
+        const geminiText = state.backendConnected && state.geminiReadyOnBackend
+          ? 'Backend + Gemini listos'
+          : state.backendConnected
+            ? 'Backend sin Gemini'
+            : 'Backend no conectado';
+        const geminiClass = state.backendConnected && state.geminiReadyOnBackend ? 'badge ok' : 'badge warn';
+        $('geminiBadgeIdeas').textContent = geminiText;
+        $('geminiBadgeIdeas').className = geminiClass;
+        $('geminiBadgeScript').textContent = geminiText;
+        $('geminiBadgeScript').className = geminiClass;
+
+        renderIdeas();
+        renderLinkedCharacters();
+        renderChapters();
+        renderStages();
+      }
+
+      function renderIdeas() {
+        const proj = getActiveProject();
+        const box = $('ideasListContainer');
+        box.innerHTML = '';
+        if (!proj) return;
+
+        if (!proj.ideas.length) {
+          box.innerHTML = '<p class="notice">No hay ideas registradas en este proyecto. Añade una idea manual o conecta tu backend Gemini.</p>';
+          return;
+        }
+
+        proj.ideas.forEach((idea, index) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          const isSelected = proj.selectedIdeaId === idea.id;
+
+          card.innerHTML = `
+            <div class="row">
+              <b>Idea ${index + 1}${isSelected ? ' · Seleccionada' : ''}</b>
+              <div class="actions">
+                <button type="button" class="small ${isSelected ? 'success' : ''}" data-select-idea="${esc(idea.id)}">
+                  ${isSelected ? '✓ Elegida para guion' : 'Elegir esta idea'}
+                </button>
+                <button type="button" class="danger small" data-del-idea="${esc(idea.id)}">✕</button>
+              </div>
+            </div>
+            <label>Título de la idea</label>
+            <input type="text" data-idea-field="title" data-idea-id="${esc(idea.id)}" value="${esc(idea.title)}">
+            <label>Logline / Gancho</label>
+            <textarea rows="2" data-idea-field="logline" data-idea-id="${esc(idea.id)}">${esc(idea.logline)}</textarea>
+            <label>Conflicto central</label>
+            <textarea rows="2" data-idea-field="conflict" data-idea-id="${esc(idea.id)}">${esc(idea.conflict)}</textarea>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-select-idea]').forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.dataset.selectIdea;
+            const chosen = proj.ideas.find((i) => i.id === id);
+            if (!chosen) return;
+            proj.selectedIdeaId = id;
+            proj.title = chosen.title || proj.title;
+            proj.logline = chosen.logline || proj.logline;
+            proj.premise = chosen.conflict || chosen.logline || proj.premise;
+            await saveProjectNow(proj);
+            renderMasterView();
+            switchMasterTab('script');
+          };
+        });
+
+        box.querySelectorAll('[data-del-idea]').forEach((btn) => {
+          btn.onclick = async () => {
+            proj.ideas = proj.ideas.filter((i) => i.id !== btn.dataset.delIdea);
+            if (proj.selectedIdeaId === btn.dataset.delIdea) proj.selectedIdeaId = null;
+            await saveProjectNow(proj);
+            renderIdeas();
+          };
+        });
+
+        box.querySelectorAll('[data-idea-field]').forEach((input) => {
+          input.addEventListener('input', () => {
+            const item = proj.ideas.find((i) => i.id === input.dataset.ideaId);
+            if (!item) return;
+            item[input.dataset.ideaField] = input.value;
+            scheduleProjectSave(proj);
+          });
+        });
+      }
+
+      function renderLinkedCharacters() {
+        const proj = getActiveProject();
+        const box = $('linkedCharactersBox');
+        box.innerHTML = '';
+        if (!proj) return;
+
+        if (!state.characters.length) {
+          box.innerHTML = '<p class="notice">Tu biblioteca de personajes está vacía. Crea personajes en la pestaña Elenco.</p>';
+          return;
+        }
+
+        state.characters.forEach((ch) => {
+          const linked = proj.characterIds.includes(ch.id);
+          const row = document.createElement('div');
+          row.className = 'list-row';
+          row.innerHTML = `
+            <div>
+              <b>${esc(ch.name)}</b> <span class="badge">${esc(ch.role)}</span>
+              <div class="notice">${esc(ch.visual || ch.personality || 'Sin descripción')}</div>
+            </div>
+          `;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `small ${linked ? 'success' : 'secondary'}`;
+          btn.textContent = linked ? '✓ En esta novela' : '＋ Vincular';
+          btn.onclick = async () => {
+            if (linked) proj.characterIds = proj.characterIds.filter((id) => id !== ch.id);
+            else proj.characterIds.push(ch.id);
+            await saveProjectNow(proj);
+            renderLinkedCharacters();
+          };
+          row.appendChild(btn);
+          box.appendChild(row);
+        });
+      }
+
+      function renderChapters() {
+        const proj = getActiveProject();
+        const box = $('chaptersListContainer');
+        box.innerHTML = '';
+        if (!proj) return;
+
+        if (!proj.chapters.length) {
+          box.innerHTML = '<p class="notice">No hay capítulos. Pulsa "＋ Añadir capítulo".</p>';
+          return;
+        }
+
+        proj.chapters.forEach((chap, cIdx) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+
+          const header = document.createElement('div');
+          header.className = 'row';
+          header.innerHTML = `<b>Capítulo ${cIdx + 1}</b>`;
+
+          const hActions = document.createElement('div');
+          hActions.className = 'actions';
+
+          const btnAddScene = document.createElement('button');
+          btnAddScene.type = 'button';
+          btnAddScene.className = 'secondary small';
+          btnAddScene.textContent = '＋ Escena';
+          btnAddScene.onclick = async () => {
+            chap.scenes.push({
+              id: uid('scn'),
+              title: `Escena ${chap.scenes.length + 1}`,
+              location: '',
+              action: '',
+              visualPrompt: '',
+              dialogues: []
+            });
+            await saveProjectNow(proj);
+            renderChapters();
+          };
+
+          const btnDelChap = document.createElement('button');
+          btnDelChap.type = 'button';
+          btnDelChap.className = 'danger small';
+          btnDelChap.textContent = 'Eliminar cap.';
+          btnDelChap.onclick = async () => {
+            proj.chapters.splice(cIdx, 1);
+            proj.chapters.forEach((c, idx) => { c.number = idx + 1; });
+            await saveProjectNow(proj);
+            renderChapters();
+          };
+
+          hActions.append(btnAddScene, btnDelChap);
+          header.appendChild(hActions);
+          card.appendChild(header);
+
+          const chapMeta = document.createElement('div');
+          chapMeta.innerHTML = `
+            <label>Título del capítulo</label>
+            <input type="text" value="${esc(chap.title)}" data-chap-title="${cIdx}">
+            <label>Resumen del capítulo</label>
+            <textarea rows="2" data-chap-summary="${cIdx}">${esc(chap.summary)}</textarea>
+          `;
+          card.appendChild(chapMeta);
+
+          chap.scenes.forEach((scene, sIdx) => {
+            const scDiv = document.createElement('div');
+            scDiv.className = 'card';
+            scDiv.style.background = '#0e131d';
+
+            const scTop = document.createElement('div');
+            scTop.className = 'row';
+            scTop.innerHTML = `<b>Escena ${sIdx + 1}</b>`;
+            const scActs = document.createElement('div');
+            scActs.className = 'actions';
+
+            const btnAddDlg = document.createElement('button');
+            btnAddDlg.type = 'button';
+            btnAddDlg.className = 'secondary small';
+            btnAddDlg.textContent = '＋ Diálogo';
+            btnAddDlg.onclick = async () => {
+              const firstChar = state.characters.find((c) => proj.characterIds.includes(c.id))?.name || 'Narrador';
+              scene.dialogues.push({ id: uid('dlg'), speaker: firstChar, emotion: 'Natural', line: '' });
+              await saveProjectNow(proj);
+              renderChapters();
+            };
+
+            const btnDelScene = document.createElement('button');
+            btnDelScene.type = 'button';
+            btnDelScene.className = 'danger small';
+            btnDelScene.textContent = '✕';
+            btnDelScene.onclick = async () => {
+              chap.scenes.splice(sIdx, 1);
+              await saveProjectNow(proj);
+              renderChapters();
+            };
+
+            scActs.append(btnAddDlg, btnDelScene);
+            scTop.appendChild(scActs);
+            scDiv.appendChild(scTop);
+
+            const scBody = document.createElement('div');
+            scBody.innerHTML = `
+              <div class="grid-2">
+                <div>
+                  <label>Título de escena</label>
+                  <input type="text" value="${esc(scene.title)}" data-sc="${cIdx}:${sIdx}:title">
+                </div>
+                <div>
+                  <label>Locación / Ambiente</label>
+                  <input type="text" value="${esc(scene.location)}" placeholder="Ej.: Sala humilde de noche" data-sc="${cIdx}:${sIdx}:location">
+                </div>
+              </div>
+              <label>Acción dramática</label>
+              <textarea rows="2" placeholder="Qué ocurre en la escena..." data-sc="${cIdx}:${sIdx}:action">${esc(scene.action)}</textarea>
+              <label>Prompt visual para Google Flow / Veo</label>
+              <textarea rows="2" placeholder="Descripción visual en plano vertical 9:16..." data-sc="${cIdx}:${sIdx}:visualPrompt">${esc(scene.visualPrompt)}</textarea>
+            `;
+            scDiv.appendChild(scBody);
+
+            (scene.dialogues || []).forEach((dlg, dIdx) => {
+              const dRow = document.createElement('div');
+              dRow.className = 'card';
+              dRow.style.padding = '9px';
+              dRow.innerHTML = `
+                <div class="row">
+                  <small><b>Diálogo ${dIdx + 1}</b></small>
+                  <button type="button" class="danger small" data-del-dlg="${cIdx}:${sIdx}:${dIdx}">✕</button>
+                </div>
+                <div class="grid-2">
+                  <div>
+                    <label>Personaje</label>
+                    <input type="text" value="${esc(dlg.speaker)}" data-dlg="${cIdx}:${sIdx}:${dIdx}:speaker">
+                  </div>
+                  <div>
+                    <label>Emoción / Tono</label>
+                    <input type="text" value="${esc(dlg.emotion)}" data-dlg="${cIdx}:${sIdx}:${dIdx}:emotion">
+                  </div>
+                </div>
+                <label>Línea de diálogo</label>
+                <textarea rows="2" data-dlg="${cIdx}:${sIdx}:${dIdx}:line">${esc(dlg.line)}</textarea>
+              `;
+              scDiv.appendChild(dRow);
+            });
+
+            card.appendChild(scDiv);
+          });
+
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-chap-title]').forEach((el) => {
+          el.addEventListener('input', () => {
+            proj.chapters[Number(el.dataset.chapTitle)].title = el.value;
+            scheduleProjectSave(proj);
+          });
+        });
+
+        box.querySelectorAll('[data-chap-summary]').forEach((el) => {
+          el.addEventListener('input', () => {
+            proj.chapters[Number(el.dataset.chapSummary)].summary = el.value;
+            scheduleProjectSave(proj);
+          });
+        });
+
+        box.querySelectorAll('[data-sc]').forEach((el) => {
+          el.addEventListener('input', () => {
+            const [c, s, field] = el.dataset.sc.split(':');
+            proj.chapters[Number(c)].scenes[Number(s)][field] = el.value;
+            scheduleProjectSave(proj);
+          });
+        });
+
+        box.querySelectorAll('[data-dlg]').forEach((el) => {
+          el.addEventListener('input', () => {
+            const [c, s, d, field] = el.dataset.dlg.split(':');
+            proj.chapters[Number(c)].scenes[Number(s)].dialogues[Number(d)][field] = el.value;
+            scheduleProjectSave(proj);
+          });
+        });
+
+        box.querySelectorAll('[data-del-dlg]').forEach((btn) => {
+          btn.onclick = async () => {
+            const [c, s, d] = btn.dataset.delDlg.split(':').map(Number);
+            proj.chapters[c].scenes[s].dialogues.splice(d, 1);
+            await saveProjectNow(proj);
+            renderChapters();
+          };
+        });
+      }
+
+      function renderStages() {
+        const proj = getActiveProject();
+        const box = $('stagesListContainer');
+        box.innerHTML = '';
+        if (!proj) return;
+
+        Object.entries(proj.stages || {}).forEach(([num, stage]) => {
+          const item = document.createElement('div');
+          item.className = `step-item ${stage.approved ? 'done' : ''}`;
+
+          const left = document.createElement('div');
+          left.innerHTML = `
+            <div class="actions">
+              <span class="num">${esc(num)}</span>
+              <div>
+                <b>${esc(stage.label)}</b>
+                <div class="notice" style="margin:0;">
+                  ${stage.approved ? `Aprobada: ${esc(formatDate(stage.approvedAt))}` : 'Pendiente de aprobación'}
+                </div>
+              </div>
+            </div>
+          `;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `small ${stage.approved ? 'success' : 'secondary'}`;
+          btn.textContent = stage.approved ? '✓ Aprobada' : 'Aprobar etapa';
+          btn.onclick = async () => {
+            const next = !stage.approved;
+            proj.stages[num] = {
+              ...stage,
+              approved: next,
+              approvedAt: next ? new Date().toISOString() : null
+            };
+            await saveProjectNow(proj);
+            renderStages();
+          };
+
+          item.append(left, btn);
+          box.appendChild(item);
+        });
+      }
+
+      /* =========================
+         6. BIBLIOTECA DE PERSONAJES
+      ========================= */
+      function renderCharactersLibrary() {
+        const box = $('charactersLibraryList');
+        box.innerHTML = '';
+
+        if (!state.characters.length) {
+          box.innerHTML = '<p class="notice">No hay personajes guardados aún.</p>';
+          return;
+        }
+
+        state.characters.forEach((ch) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="row">
+              <div>
+                <b>${esc(ch.name)}</b> <span class="badge">${esc(ch.role)}</span>
+              </div>
+              <div class="actions">
+                <button type="button" class="secondary small" data-edit-char="${esc(ch.id)}">Editar</button>
+                <button type="button" class="danger small" data-del-char="${esc(ch.id)}">🗑</button>
+              </div>
+            </div>
+            <p class="notice"><b>Visual:</b> ${esc(ch.visual || 'Sin definir')}</p>
+            <p class="notice"><b>Personalidad/Voz:</b> ${esc(ch.personality || 'Sin definir')}</p>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-edit-char]').forEach((btn) => {
+          btn.onclick = () => {
+            const ch = state.characters.find((c) => c.id === btn.dataset.editChar);
+            if (!ch) return;
+            $('charEditId').value = ch.id;
+            $('charName').value = ch.name;
+            $('charRole').value = ch.role;
+            $('charVisual').value = ch.visual;
+            $('charPersonality').value = ch.personality;
+            $('charFormTitle').textContent = `Editando: ${ch.name}`;
+            $('btnCancelCharEdit').classList.remove('hidden');
+          };
+        });
+
+        box.querySelectorAll('[data-del-char]').forEach((btn) => {
+          btn.onclick = async () => {
+            const id = btn.dataset.delChar;
+            if (!confirm('¿Eliminar este personaje de la biblioteca permanente?')) return;
+            await idbDelete(STORES.characters, id);
+            state.characters = state.characters.filter((c) => c.id !== id);
+            for (const proj of state.projects) {
+              if (proj.characterIds.includes(id)) {
+                proj.characterIds = proj.characterIds.filter((cid) => cid !== id);
+                await idbPut(STORES.projects, proj);
+              }
+            }
+            updateHeaderBanner();
+            renderCharactersLibrary();
+          };
+        });
+      }
+
+      /* =========================
+         7. MUSE CENTER
+      ========================= */
+      function renderMuseAccounts() {
+        const box = $('museAccountsList');
+        box.innerHTML = '';
+
+        if (!state.museAccounts.length) {
+          box.innerHTML = '<p class="notice">No hay cuentas Muse registradas todavía.</p>';
+          return;
+        }
+
+        state.museAccounts.forEach((acc) => {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="row">
+              <div>
+                <b>${esc(acc.label)}</b>
+                <div class="notice">Workspace: ${esc(acc.workspaceId || 'No definido')} · Ruta: ${esc(acc.authPath)}</div>
+              </div>
+              <div class="actions">
+                <span class="badge warn">Pendiente autorización backend</span>
+                <button type="button" class="danger small" data-del-muse="${esc(acc.id)}">🗑</button>
+              </div>
+            </div>
+          `;
+          box.appendChild(card);
+        });
+
+        box.querySelectorAll('[data-del-muse]').forEach((btn) => {
+          btn.onclick = async () => {
+            await idbDelete(STORES.muse, btn.dataset.delMuse);
+            state.museAccounts = state.museAccounts.filter((m) => m.id !== btn.dataset.delMuse);
+            updateHeaderBanner();
+            renderMuseAccounts();
+          };
+        });
+      }
+
+      /* =========================
+         8. FLOW STUDIO + BACKEND
+      ========================= */
+      function buildScenePrompt(proj, chap, scene) {
+        const linkedChars = state.characters.filter((c) => proj.characterIds.includes(c.id));
+        const charContext = linkedChars.length
+          ? `Personajes: ${linkedChars.map((c) => `${c.name} (${c.visual || c.role})`).join('; ')}.`
+          : '';
+        return [
+          `Formato vertical 9:16 cinematográfico.`,
+          `Novela: ${proj.title} (${proj.genre}).`,
+          `Capítulo ${chap.number}: ${chap.title} - ${scene.title}.`,
+          scene.location ? `Escenario: ${scene.location}.` : '',
+          charContext,
+          scene.visualPrompt || scene.action || chap.summary || ''
+        ].filter(Boolean).join(' ');
+      }
+
+      function renderFlowQueue() {
+        const box = $('flowQueueContainer');
+        const proj = getActiveProject();
+        box.innerHTML = '';
+
+        if (!proj) {
+          box.innerHTML = '<p class="notice">Selecciona o crea una novela primero para preparar escenas de Google Flow y Veo.</p>';
+          return;
+        }
+
+        let totalScenes = 0;
+        proj.chapters.forEach((chap) => {
+          (chap.scenes || []).forEach((scene, sIdx) => {
+            totalScenes += 1;
+            const promptText = buildScenePrompt(proj, chap, scene);
+            const item = document.createElement('div');
+            item.className = 'card';
+            item.innerHTML = `
+              <div class="row">
+                <b>Cap. ${chap.number} · ${esc(scene.title || `Escena ${sIdx + 1}`)}</b>
+                <span class="badge warn">Lista para Flow/Veo</span>
+              </div>
+              <p class="notice">${esc(promptText)}</p>
+              <div class="actions" style="margin-top:8px;">
+                <button type="button" class="secondary small" data-copy-prompt>📋 Copiar prompt</button>
+                <button type="button" class="small" data-send-flow>🚀 Enviar al backend Flow</button>
+              </div>
+              <p class="notice" data-flow-msg></p>
+            `;
+
+            item.querySelector('[data-copy-prompt]').onclick = async () => {
+              const msg = item.querySelector('[data-flow-msg]');
+              try {
+                await navigator.clipboard.writeText(promptText);
+                msg.textContent = 'Prompt copiado al portapapeles.';
+              } catch {
+                msg.textContent = 'No se pudo copiar automáticamente; selecciona el texto manualmente.';
+              }
+            };
+
+            item.querySelector('[data-send-flow]').onclick = async () => {
+              const msg = item.querySelector('[data-flow-msg]');
+              if (!state.backendConnected || !state.backendUrl) {
+                msg.textContent = 'No hay backend conectado. Configura un servidor HTTPS arriba (sin simular envíos falsos).';
+                return;
+              }
+              try {
+                const endpoint = `${state.backendUrl}${state.flowPath.startsWith('/') ? state.flowPath : `/${state.flowPath}`}`;
+                const res = await fetch(endpoint, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    projectId: proj.id,
+                    chapterNumber: chap.number,
+                    sceneId: scene.id,
+                    aspectRatio: '9:16',
+                    prompt: promptText
+                  })
+                });
+                const data = await res.json().catch(() => ({}));
+                if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+                msg.textContent = `Enviado al backend: ${data.status || 'Solicitud recibida'}`;
+              } catch (err) {
+                msg.textContent = `Error al enviar a Flow backend: ${err.message}`;
+              }
+            };
+
+            box.appendChild(item);
+          });
+        });
+
+        if (!totalScenes) {
+          box.innerHTML = '<p class="notice">Esta novela no tiene escenas aún. Añádelas en "Guion -> Capítulos y escenas".</p>';
+        }
+      }
+
+      /* =========================
+         9. CLIENTE BACKEND REAL
+      ========================= */
+      function normalizeHttpsUrl(raw) {
+        const clean = String(raw || '').trim().replace(/\/+$/, '');
+        if (!clean) return '';
+        const parsed = new URL(clean);
+        const isLocal = parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1';
+        if (parsed.protocol !== 'https:' && !(isLocal && parsed.protocol === 'http:')) {
+          throw new Error('Por seguridad, usa una URL HTTPS.');
+        }
+        return parsed.origin;
+      }
+
+      async function checkBackendHealth() {
+        const msg = $('backendConnMsg');
+        if (!state.backendUrl) {
+          state.backendConnected = false;
+          state.geminiReadyOnBackend = false;
+          msg.className = 'notice';
+          msg.textContent = 'Sin backend conectado. El almacenamiento local en IndexedDB está activo.';
+          return;
+        }
+        try {
+          msg.className = 'status warn';
+          msg.textContent = 'Comprobando /api/health en el backend...';
+          const res = await fetch(`${state.backendUrl}/api/health`);
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
+          state.backendConnected = true;
+          state.geminiReadyOnBackend = Boolean(data.geminiConfigured);
+          msg.className = 'status';
+          msg.textContent = state.geminiReadyOnBackend
+            ? `Conectado al backend (${data.model || 'Gemini listo'}).`
+            : 'Backend conectado, pero Gemini aún no está configurado en el servidor.';
+        } catch (err) {
+          state.backendConnected = false;
+          state.geminiReadyOnBackend = false;
+          msg.className = 'status err';
+          msg.textContent = `No se pudo conectar al backend: ${err.message}`;
+        } finally {
+          renderMasterView();
+        }
+      }
+
+      async function callGeminiBackend(path, payload) {
+        if (!state.backendConnected || !state.backendUrl) {
+          throw new Error('Conecta primero un backend HTTPS en la pestaña "Flow / Backend". Las claves API nunca se colocan en el navegador.');
+        }
+        const res = await fetch(`${state.backendUrl}${path}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || `Error del backend (HTTP ${res.status})`);
+        return data;
+      }
+
+      /* =========================
+         10. EVENTOS UI
+      ========================= */
+      function bindEvents() {
+        document.querySelectorAll('[data-nav]').forEach((el) => {
+          el.addEventListener('click', () => switchView(el.dataset.nav));
+        });
+
+        document.querySelectorAll('.pill-tab').forEach((btn) => {
+          btn.addEventListener('click', () => switchMasterTab(btn.dataset.mtab));
+        });
+
+        $('searchProjectsInput').addEventListener('input', renderDashboardProjects);
+
+        // Modal Nueva Novela
+        $('btnOpenNewNovel').onclick = () => $('modalNewNovel').classList.remove('hidden');
+        $('btnCloseNewModal').onclick = () => $('modalNewNovel').classList.add('hidden');
+        $('btnConfirmCreateNovel').onclick = async () => {
+          const proj = createProjectObject({
+            title: $('newTitle').value,
+            genre: $('newGenre').value,
+            idea: $('newIdea').value,
+            chapterCount: $('newChapters').value
+          });
+          await saveProjectNow(proj);
+          state.activeProjectId = proj.id;
+          await idbSetSetting('activeProjectId', proj.id);
+
+          $('newTitle').value = '';
+          $('newIdea').value = '';
+          $('modalNewNovel').classList.add('hidden');
+          updateHeaderBanner();
+          renderDashboardProjects();
+          switchView('master');
+          switchMasterTab('ideas');
+        };
+
+        // Edición campos guion
+        [
+          ['wsTitle', 'title'],
+          ['wsGenre', 'genre'],
+          ['wsPremise', 'premise'],
+          ['wsLogline', 'logline'],
+          ['wsSynopsis', 'synopsis'],
+          ['wsScriptNotes', 'scriptNotes']
+        ].forEach(([elId, field]) => {
+          $(elId).addEventListener('input', () => {
+            const proj = getActiveProject();
+            if (!proj) return;
+            proj[field] = $(elId).value;
+            if (field === 'title') $('wsHeading').textContent = proj.title || 'Novela sin título';
+            scheduleProjectSave(proj);
+          });
+        });
+
+        $('btnSaveManual').onclick = () => saveProjectNow(getActiveProject());
+
+        $('btnAddChapter').onclick = async () => {
+          const proj = getActiveProject();
+          if (!proj) return;
+          proj.chapters.push({
+            id: uid('chap'),
+            number: proj.chapters.length + 1,
+            title: `Capítulo ${proj.chapters.length + 1}`,
+            summary: '',
+            approved: false,
+            scenes: [{ id: uid('scn'), title: 'Escena 1', location: '', action: '', visualPrompt: '', dialogues: [] }]
+          });
+          await saveProjectNow(proj);
+          renderChapters();
+        };
+
+        $('btnAddManualIdea').onclick = async () => {
+          const proj = getActiveProject();
+          if (!proj) return;
+          proj.ideas.push({
+            id: uid('idea'),
+            title: `Idea ${proj.ideas.length + 1}`,
+            logline: '',
+            conflict: '',
+            selected: false
+          });
+          await saveProjectNow(proj);
+          renderIdeas();
+        };
+
+        $('btnGenerateIdeas').onclick = async () => {
+          const proj = getActiveProject();
+          const msg = $('ideasStatusMsg');
+          if (!proj) return;
+          $('btnGenerateIdeas').disabled = true;
+          msg.className = 'notice';
+          msg.textContent = 'Solicitando 10 ideas al backend Gemini...';
+          try {
+            const data = await callGeminiBackend('/api/gemini/ideas', {
+              genre: proj.genre,
+              premise: proj.premise,
+              count: 10
+            });
+            if (!Array.isArray(data.ideas)) throw new Error('Respuesta inválida del backend.');
+            proj.ideas = data.ideas.map((item, idx) => ({
+              id: uid('idea'),
+              title: String(item.title || `Idea ${idx + 1}`),
+              logline: String(item.logline || ''),
+              conflict: String(item.conflict || ''),
+              selected: false
+            }));
+            await saveProjectNow(proj);
+            renderIdeas();
+            msg.className = 'status';
+            msg.textContent = `${proj.ideas.length} ideas generadas y guardadas en IndexedDB.`;
+          } catch (err) {
+            msg.className = 'status err';
+            msg.textContent = err.message;
+          } finally {
+            $('btnGenerateIdeas').disabled = false;
+          }
+        };
+
+        $('btnGenerateScript').onclick = async () => {
+          const proj = getActiveProject();
+          const msg = $('scriptStatusMsg');
+          if (!proj) return;
+          $('btnGenerateScript').disabled = true;
+          msg.className = 'notice';
+          msg.textContent = 'Solicitando guion completo al backend Gemini...';
+          try {
+            const linkedChars = state.characters.filter((c) => proj.characterIds.includes(c.id));
+            const data = await callGeminiBackend('/api/gemini/script', {
+              title: proj.title,
+              genre: proj.genre,
+              premise: proj.premise,
+              characters: linkedChars,
+              chapterCount: proj.chapters.length || 5
+            });
+            if (data.title) proj.title = data.title;
+            if (data.logline) proj.logline = data.logline;
+            if (data.synopsis) proj.synopsis = data.synopsis;
+            if (Array.isArray(data.chapters)) proj.chapters = data.chapters;
+            await saveProjectNow(proj);
+            renderMasterView();
+            msg.className = 'status';
+            msg.textContent = 'Guion completo guardado en IndexedDB.';
+          } catch (err) {
+            msg.className = 'status err';
+            msg.textContent = err.message;
+          } finally {
+            $('btnGenerateScript').disabled = false;
+          }
+        };
+
+        $('btnGoCharactersFromScript').onclick = () => switchView('characters');
+
+        $('btnExportTxt').onclick = () => {
+          const proj = getActiveProject();
+          if (!proj) return;
+          const lines = [
+            `TÍTULO: ${proj.title}`,
+            `GÉNERO: ${proj.genre}`,
+            `LOGLINE: ${proj.logline}`,
+            '',
+            `SINOPSIS:\n${proj.synopsis}`,
+            '',
+            ...proj.chapters.flatMap((ch) => [
+              `=== CAPÍTULO ${ch.number}: ${ch.title} ===`,
+              ch.summary ? `Resumen: ${ch.summary}` : '',
+              ...ch.scenes.flatMap((sc, i) => [
+                `\n  [Escena ${i + 1}: ${sc.title}] (${sc.location || 'Sin locación'})`,
+                sc.action ? `  Acción: ${sc.action}` : '',
+                ...(sc.dialogues || []).map((d) => `    ${d.speaker.toUpperCase()} (${d.emotion}): ${d.line}`)
+              ]),
+              ''
+            ])
+          ];
+          const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `${(proj.title || 'novela').toLowerCase().replace(/[^a-z0-9]+/gi, '-')}.txt`;
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        // Personajes
+        $('btnSaveCharacter').onclick = async () => {
+          const name = $('charName').value.trim();
+          if (!name) return alert('Escribe el nombre del personaje.');
+          const editId = $('charEditId').value;
+          const charObj = {
+            id: editId || uid('char'),
+            name,
+            role: $('charRole').value,
+            visual: $('charVisual').value.trim(),
+            personality: $('charPersonality').value.trim(),
+            updatedAt: new Date().toISOString()
+          };
+          await idbPut(STORES.characters, charObj);
+          const idx = state.characters.findIndex((c) => c.id === charObj.id);
+          if (idx >= 0) state.characters[idx] = charObj;
+          else state.characters.unshift(charObj);
+
+          $('charEditId').value = '';
+          $('charName').value = '';
+          $('charVisual').value = '';
+          $('charPersonality').value = '';
+          $('charFormTitle').textContent = 'Nuevo personaje';
+          $('btnCancelCharEdit').classList.add('hidden');
+          updateHeaderBanner();
+          renderCharactersLibrary();
+        };
+
+        $('btnCancelCharEdit').onclick = () => {
+          $('charEditId').value = '';
+          $('charName').value = '';
+          $('charVisual').value = '';
+          $('charPersonality').value = '';
+          $('charFormTitle').textContent = 'Nuevo personaje';
+          $('btnCancelCharEdit').classList.add('hidden');
+        };
+
+        // Muse
+        $('btnAddMuseAccount').onclick = async () => {
+          const label = $('museLabel').value.trim();
+          if (!label) return alert('Escribe un nombre para identificar la cuenta Muse.');
+          const acc = {
+            id: uid('muse'),
+            label,
+            workspaceId: $('museWorkspaceId').value.trim(),
+            authPath: $('museAuthPath').value.trim() || '/api/muse/accounts',
+            createdAt: new Date().toISOString()
+          };
+          await idbPut(STORES.muse, acc);
+          state.museAccounts.unshift(acc);
+          $('museLabel').value = '';
+          $('museWorkspaceId').value = '';
+          updateHeaderBanner();
+          renderMuseAccounts();
+        };
+
+        $('btnCheckMuseBackend').onclick = async () => {
+          const msg = $('museStatusMsg');
+          if (!state.backendConnected || !state.backendUrl) {
+            msg.className = 'status warn';
+            msg.textContent = 'Backend no conectado. Configura el servidor seguro en la pestaña Flow / Backend.';
+            return;
+          }
+          try {
+            const path = $('museAuthPath').value.trim() || '/api/muse/accounts';
+            const res = await fetch(`${state.backendUrl}${path.startsWith('/') ? path : `/${path}`}`);
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+            msg.className = 'status';
+            msg.textContent = `Ruta Muse verificada en backend (${data.status || 'OK'}).`;
+          } catch (err) {
+            msg.className = 'status err';
+            msg.textContent = `Sin endpoint Muse activo aún: ${err.message}`;
+          }
+        };
+
+        // Backend & Flow
+        $('btnTestBackend').onclick = async () => {
+          try {
+            state.backendUrl = normalizeHttpsUrl($('backendUrlInput').value);
+            state.flowPath = $('flowEndpointInput').value.trim() || '/api/flow/scenes';
+            await idbSetSetting('backendUrl', state.backendUrl);
+            await idbSetSetting('flowPath', state.flowPath);
+            await checkBackendHealth();
+          } catch (err) {
+            $('backendConnMsg').className = 'status err';
+            $('backendConnMsg').textContent = err.message;
+          }
+        };
+
+        $('btnDisconnectBackend').onclick = async () => {
+          state.backendUrl = '';
+          state.backendConnected = false;
+          state.geminiReadyOnBackend = false;
+          $('backendUrlInput').value = '';
+          await idbSetSetting('backendUrl', '');
+          await checkBackendHealth();
+        };
+
+        $('btnRefreshFlowQueue').onclick = renderFlowQueue;
+
+        // Respaldo JSON
+        $('btnExportBackup').onclick = async () => {
+          const payload = {
+            app: 'NOVELA STUDIO AI',
+            exportedAt: new Date().toISOString(),
+            projects: state.projects,
+            characters: state.characters,
+            museAccounts: state.museAccounts
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `novela-studio-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+        };
+
+        $('btnImportBackup').onclick = () => $('fileRestoreBackup').click();
+        $('fileRestoreBackup').addEventListener('change', async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          try {
+            const parsed = JSON.parse(await file.text());
+            for (const p of (parsed.projects || [])) await idbPut(STORES.projects, p);
+            for (const c of (parsed.characters || [])) await idbPut(STORES.characters, c);
+            for (const m of (parsed.museAccounts || [])) await idbPut(STORES.muse, m);
+            await loadAllFromDb();
+            alert('Respaldo restaurado correctamente en IndexedDB.');
+          } catch (err) {
+            alert(`No se pudo restaurar el respaldo: ${err.message}`);
+          } finally {
+            e.target.value = '';
+          }
+        });
+
+        // PWA install prompt
+        window.addEventListener('beforeinstallprompt', (e) => {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          $('btnInstallPwa').classList.remove('hidden');
+        });
+
+        $('btnInstallPwa').onclick = async () => {
+          if (!state.deferredInstallPrompt) return;
+          state.deferredInstallPrompt.prompt();
+          await state.deferredInstallPrompt.userChoice;
+          state.deferredInstallPrompt = null;
+          $('btnInstallPwa').classList.add('hidden');
+        };
+
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'hidden' && state.saveTimer) {
+            clearTimeout(state.saveTimer);
+            state.saveTimer = null;
+            const proj = getActiveProject();
+            if (proj) saveProjectNow(proj);
+          }
+        });
+      }
+
+      async function loadAllFromDb() {
+        state.projects = (await idbGetAll(STORES.projects))
+          .sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        state.characters = await idbGetAll(STORES.characters);
+        state.museAccounts = await idbGetAll(STORES.muse);
+
+        const savedActiveId = await idbGetSetting('activeProjectId', null);
+        state.activeProjectId = state.projects.some((p) => p.id === savedActiveId)
+          ? savedActiveId
+          : (state.projects[0]?.id || null);
+
+        state.backendUrl = (await idbGetSetting('backendUrl', '')) || '';
+        state.flowPath = (await idbGetSetting('flowPath', '/api/flow/scenes')) || '/api/flow/scenes';
+        $('backendUrlInput').value = state.backendUrl;
+        $('flowEndpointInput').value = state.flowPath;
+
+        updateHeaderBanner();
+        renderDashboardProjects();
+        renderMasterView();
+      }
+
+      /* =========================
+         11. ARRANQUE
+      ========================= */
+      async function bootstrap() {
+        bindEvents();
+        try {
+          state.db = await openDatabase();
+          let persisted = false;
+          if (navigator.storage && typeof navigator.storage.persist === 'function') {
+            persisted = await navigator.storage.persist().catch(() => false);
+          }
+          await loadAllFromDb();
+
+          $('dbStatus').className = 'status';
+          $('dbStatus').textContent = persisted
+            ? '● IndexedDB activo (almacenamiento persistente)'
+            : '● IndexedDB activo en este dispositivo';
+
+          if (state.backendUrl) {
+            await checkBackendHealth();
+          }
+
+          if ('serviceWorker' in navigator && window.isSecureContext) {
+            fetch('./sw.js', { method: 'HEAD' })
+              .then((r) => {
+                if (r.ok) return navigator.serviceWorker.register('./sw.js');
+              })
+              .catch(() => {});
+          }
+        } catch (err) {
+          $('dbStatus').className = 'status err';
+          $('dbStatus').textContent = `● Error al abrir IndexedDB: ${err.message}`;
+        }
+      }
+
+      bootstrap();
+    })();
+  </script>
+</body>
+</html>
